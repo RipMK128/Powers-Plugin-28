@@ -1,0 +1,27 @@
+package com.mythicpowers.gui;
+
+import org.bukkit.entity.Player;
+
+/**
+ * One power roll being shown to a player (RollManager keeps one per player). The power itself is already decided and saved before it starts; the
+ * animation only shows it: StarRoll in the world, or StarScreen on the screen of a player whose game can't show that.
+ */
+interface RollAnimation {
+
+    /** Faces the player toward open space, builds the scene and starts ticking. */
+    void begin();
+
+    /** Stops ticking (safe to call more than once). */
+    void stop();
+
+    /** Removes everything it put in the world and gives the player's screen back (boss bar, sky). */
+    void cleanup();
+
+    Player player();
+
+    /** The player asked to skip (they sneaked, roll.skippable): jump to the end. */
+    void skip();
+
+    /** The player clicked while rolling (roll.interactive): they hit the star. */
+    void press();
+}
